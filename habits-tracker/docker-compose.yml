@@ -19,9 +19,10 @@ services:
     networks:
       - caddy_master-network
 
-  habits-tracker-server-auth:
-    image: shane3102/habits-tracker-server-auth
+  just-another-auth:
+    image: shane3102/just-another-auth:1.0.1
     environment:
+      AUTH_DB_PATH: /app/data/habits-tracker-auth.db
       JWT_SECRET: ${JWT_SECRET}
       APP_ENV: prod
     volumes:
@@ -34,10 +35,11 @@ services:
     environment:
       PRIMARY_URL: http://habits-tracker-server-custom:6969
       FALLBACK_URL: http://habits-tracker-server-spring:6969
-      AUTH_URL: http://habits-tracker-server-auth:2137
+      AUTH_URL: http://just-another-auth:2137
       JWT_SECRET: ${JWT_SECRET}
     depends_on:
       - habits-tracker-server-spring
+      - just-another-auth
     networks:
       - caddy_master-network
 
